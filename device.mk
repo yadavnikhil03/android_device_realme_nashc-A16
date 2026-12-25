@@ -90,6 +90,13 @@ PRODUCT_COPY_FILES += \
 
 $(call inherit-product, hardware/oplus/oplus-fwk/oplus-fwk.mk)
 
+# TelephonyMetrics stub for the prebuilt ImsService
+PRODUCT_PACKAGES += \
+    nashc-telephony-compat
+
+PRODUCT_BOOT_JARS += \
+    nashc-telephony-compat
+
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.nashc
