@@ -4,7 +4,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/pixelos_nashc.mk
-
-COMMON_LUNCH_CHOICES := pixelos_nashc-userdebug
-
+    $(LOCAL_DIR)/custom_nashc.mk
