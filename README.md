@@ -118,8 +118,9 @@ cd device/realme/nashc
 zram is 75% of RAM, set in `init/fstab.zram`. The VM settings are in
 `init/init.mt6785.power.rc`.
 
-The kernel uses Simple LMK instead of PSI, so `ro.lmk.*` properties have no
-effect.
+Low memory is handled by the userspace `lmkd` with PSI, configured by the
+`ro.lmk.*` properties in `vendor.prop`. The Simple LMK options in the kernel
+defconfig have no effect, because the kernel also enables `MEMCG` and `PSI`.
 
 ## Reporting problems
 
