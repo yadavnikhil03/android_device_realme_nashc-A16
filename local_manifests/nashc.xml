@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for building PixelOS sixteen-qpr2 for the Realme 8 (nashc) -->
+<manifest>
+    <!-- The stock repository lacks the HIDL LiveDisplay interfaces used by
+         hardware/oplus and duplicates a module from hardware/mediatek -->
+    <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
+
+    <project path="device/realme/nashc" name="yadavnikhil03/android_device_realme_nashc-A16" remote="github" revision="pixelos" />
+    <project path="device/mediatek/sepolicy_vndr" name="pradeepdhibar/android_device_mediatek_sepolicy_vndr" remote="github" revision="7d480d2b805193237fd37722562b2cfc96e4183e" />
+    <project path="hardware/lineage/interfaces" name="pradeepdhibar/android_hardware_lineage_interfaces" remote="github" revision="7210a243032830d1af22128c3ae1076ab8f1ff23" />
+    <project path="hardware/lineage/livedisplay" name="LineageOS/android_hardware_lineage_livedisplay" remote="github" revision="05bbbfd180bf8c02b6fb81a7e4b8057868f6e4ba" />
+    <project path="hardware/mediatek" name="pradeepdhibar/android_hardware_mediatek" remote="github" revision="39f7bb85f15a4bda44b0dcf0b08d969c145030f7" />
+    <project path="hardware/oplus" name="pradeepdhibar/android_hardware_oplus" remote="github" revision="228802a00ed97f800cdf07e5c33cc90a3b76aa84" />
+    <!-- Must include the epoll_pwait2 and close_range backports, which
+         unmodified Android 16 frameworks need -->
+    <project path="kernel/realme/nashc" name="pradeepdhibar/android_kernel_realme_nashc" remote="github" revision="0e97544f72b2601687a07b5e43a5b35fb3bdf929" />
+    <project path="vendor/realme/nashc" name="pradeepdhibar/android_vendor_realme_nashc" remote="github" revision="a92605f1be92e6535d0421f40d4740da8e8e5219" />
+</manifest>

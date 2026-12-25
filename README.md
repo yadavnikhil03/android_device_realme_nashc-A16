@@ -7,17 +7,24 @@
 #
 ```
 
-## Building
+## Building PixelOS
 
-This tree does not work on top of unmodified LineageOS 23.2 sources. It needs
-the matching kernel, vendor, `hardware/*`, `sepolicy_vndr` and framework forks
-listed in [android_nashc_manifest](https://github.com/pradeepdhibar/android_nashc_manifest/tree/lineage-23.2).
+This branch is for PixelOS `sixteen-qpr2` (Android 16). The local manifest in
+this repository fetches everything else the device needs.
 
-For example, the MediaTek IMS blobs use `TelephonyMetrics`, which no longer
-exists in the stock `frameworks/opt/telephony`.
+```bash
+repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b sixteen-qpr2 --git-lfs
 
-That manifest also pins its own `device/realme/nashc`. Point that entry at this
-repository to build this tree.
+mkdir -p .repo/local_manifests
+curl -fL https://raw.githubusercontent.com/yadavnikhil03/android_device_realme_nashc-A16/pixelos/local_manifests/nashc.xml \
+    -o .repo/local_manifests/nashc.xml
+
+repo sync -c -j$(nproc) --no-clone-bundle --no-tags
+
+source build/envsetup.sh
+breakfast nashc
+m pixelos
+```
 
 `vendor/realme/nashc` ships firmware images, including a patched bootloader
 (`lk.img`), and the OTA package flashes them. Review them before distributing
