@@ -39,7 +39,48 @@ PixelOS uses its own framework. The kernel provides the system calls it needs,
 and `telephony-compat` in this repository provides `TelephonyMetrics` for the
 MediaTek IMS files. Do not use an older kernel commit.
 
-## Building
+## Quick start
+
+You need a 64-bit Linux computer (Ubuntu 22.04 or newer), about 300 GB of free
+SSD space and preferably 32 GB of RAM or more.
+
+**1. Install Git and tell it who you are.** Skip this if you have used Git on
+this computer.
+
+```bash
+sudo apt install git curl
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+**2. Run the setup script.** It installs the build tools, downloads PixelOS, puts
+the device, kernel, vendor and hardware trees in the right folders and checks
+them.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/yadavnikhil03/android_device_realme_nashc-A16/pixelos/setup-pixelos.sh
+bash setup-pixelos.sh
+```
+
+**3. Build.**
+
+```bash
+cd ~/android/pixelos
+source build/envsetup.sh
+breakfast nashc
+m pixelos
+```
+
+The finished zip is in `out/target/product/nashc/`. Read
+[Before flashing](#before-flashing) before you install it.
+
+If the download stops, run the script again and it continues. To use another
+folder, add it to the end: `bash setup-pixelos.sh /path/to/folder`. To start the
+build automatically after the download, add `--build`.
+
+## Manual setup
+
+These steps do the same as the script.
 
 ### 1. Prepare the computer
 
